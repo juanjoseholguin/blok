@@ -6,6 +6,10 @@ const KEY = 'blok', START: Prefs = { budget: { US: RANGE.US.start, CO: RANGE.CO.
 const load = (): Prefs => { try { return { ...START, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') } } catch { return START } }
 const RIDES: [Ride, string][] = [['walk', 'Walk'], ['bike', 'Bike'], ['bus', 'Bus']], NOISE = ['Quiet street', 'Some street noise', 'Loud at night'], BY = { walk: 'on foot', bike: 'by bike', bus: 'by bus' }
 
+// without WebGL the scene cannot start and the page would stay empty
+const has3d = () => { try { return !!document.createElement('canvas').getContext('webgl2') } catch { return false } }
+const No3d = () => <main className="nogl"><img src="/share.jpg" alt="Preview of Blok" /><h1>Blok needs 3D to run</h1><p>The neighbourhood is a live 3D scene. Your browser has 3D graphics (WebGL) turned off. Turn on hardware acceleration in its settings, or open this page in another browser.</p></main>
+
 function App() {
   const [p, setP] = useState(load), [sel, setSel] = useState<string | null>(null), [list, setList] = useState(false), cv = useRef<HTMLCanvasElement>(null), city = useRef<City | null>(null), pins = useRef<Record<string, HTMLElement | null>>({}), sheet = useRef<HTMLElement>(null)
   const { country: c, ride } = p, R = RANGE[c], budget = p.budget[c], home = HOMES.find(h => h.id === sel) ?? null
@@ -53,4 +57,4 @@ function Sheet({ r, h, c, ride, budget, twin, go, close, saved, save, setRide }:
     {twin.map(t => { const q = cost(t, c, ride); return <button key={t.id} className="twin" onClick={() => go(t.id)}><span><b>{t.kind}, floor {t.floor}</b>Also in {b.name}</span><strong>{M(q.total)}</strong></button> })}
     <div className="act"><button className="btn" onClick={() => navigator.clipboard?.writeText(ask).then(() => setOk(true)).catch(() => setOk(false))}>{ok ? 'Message copied' : 'Copy a message to the owner'}</button><button className="keep" aria-pressed={saved} onClick={save}>{saved ? 'Saved' : 'Save'}</button></div></aside>
 }
-Promise.race([document.fonts.load('800 60px "Gabarito Variable"', 'CAMPUS'), new Promise(r => setTimeout(r, 1500))]).finally(() => createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>))
+Promise.race([document.fonts.load('800 60px "Gabarito Variable"', 'CAMPUS'), new Promise(r => setTimeout(r, 1500))]).finally(() => createRoot(document.getElementById('root')!).render(<StrictMode>{has3d() ? <App /> : <No3d />}</StrictMode>))
