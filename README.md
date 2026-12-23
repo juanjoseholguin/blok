@@ -4,6 +4,8 @@ Student rooms by what they really cost.
 
 **Live:** https://blok-rooms.vercel.app
 
+[![Blok: a 3D neighbourhood where the lit windows are the homes you can afford](public/share.jpg)](https://blok-rooms.vercel.app)
+
 A $590 room is a $683 room once you add power, internet and the way to class. Blok asks one question, what can you spend a month, and lights up the windows you can actually afford. It also marks the ones that only look affordable.
 
 - Move the budget and the neighbourhood changes with it.
